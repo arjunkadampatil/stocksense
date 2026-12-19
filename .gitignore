@@ -1,0 +1,22 @@
+# Build output
+api/target/
+web/dist/
+web/coverage/
+web/playwright-report/
+web/test-results/
+
+# Dependencies
+node_modules/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# IDE and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
