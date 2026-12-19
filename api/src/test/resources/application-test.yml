@@ -1,0 +1,12 @@
+app:
+  jwt:
+    secret: test-secret-for-integration-tests-only-0123456789
+    secure-cookie: false
+  demo:
+    seed: false
+  alerts:
+    low-stock-cron: "-"
+logging:
+  level:
+    root: WARN
+    dev.arjunkadam.stocksense: INFO

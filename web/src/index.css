@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-soft: #eef2ff;
+  --color-accent: #06b6d4;
+  --color-accent-ink: #0e7490;
+  --radius-card: 12px;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 font-sans text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200;
+  }
+
+  h1, h2, h3 {
+    @apply font-display text-slate-900 dark:text-white;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary dark:outline-indigo-300;
+  }
+
+  label {
+    @apply text-sm font-medium text-slate-700 dark:text-slate-300;
+  }
+}
+
+@utility card {
+  @apply rounded-card border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-900;
+}
+
+@utility btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-card px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply bg-primary text-white hover:bg-primary-hover;
+}
+
+@utility btn-ghost {
+  @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800;
+}
+
+@utility btn-danger {
+  @apply border border-red-300 bg-white text-red-700 hover:bg-red-50 dark:border-red-800 dark:bg-slate-900 dark:text-red-300 dark:hover:bg-red-950;
+}
+
+@utility field {
+  @apply min-h-10 w-full rounded-card border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 placeholder:text-slate-500 disabled:bg-slate-100 disabled:text-slate-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:disabled:bg-slate-900;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
+}
+
+@utility muted {
+  @apply text-slate-600 dark:text-slate-400;
+}
+
+@utility link {
+  @apply font-medium text-primary underline-offset-2 hover:underline dark:text-indigo-300;
+}
+
+@utility data-table {
+  @apply w-full text-left text-sm;
+
+  & th {
+    @apply border-b border-slate-200 px-3 py-2.5 text-xs font-semibold tracking-wide text-slate-600 uppercase dark:border-slate-800 dark:text-slate-400;
+  }
+
+  & td {
+    @apply border-b border-slate-100 px-3 py-2.5 align-top dark:border-slate-800/70;
+  }
+
+  & tbody tr:last-child td {
+    @apply border-b-0;
+  }
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
