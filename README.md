@@ -9,7 +9,7 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue)
 
 **Live demo:** https://stocksense-arjunkadam.vercel.app. Pick a role on the sign-in page; the password for all three is `Demo@1234`.
-**API docs (Swagger):** https://stocksense-api.onrender.com/api/docs
+**API docs (Swagger):** https://stocksense-api-74wg.onrender.com/api/docs
 
 > The API runs on Render's free tier, which sleeps when idle. The first request after a quiet spell takes up to a minute while it wakes; the sign-in page tells you when that is happening.
 
